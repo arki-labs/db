@@ -5,6 +5,7 @@ import type { PgliteDatabase } from 'drizzle-orm/pglite';
 import { PGlite } from '@electric-sql/pglite';
 import type { LocalRuntimeCloseFailure, LocalRuntimeFailure } from './runtime-local-failures.js';
 export * from './runtime-local-failures.js';
+export { pinSessionToUtc } from './session-time-zone.js';
 export type PgliteInitOptions = {
     /** Path to the PGlite data directory. Defaults to `./.local/db`. */
     dataDir?: string;

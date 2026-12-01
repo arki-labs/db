@@ -1,4 +1,4 @@
-Read-only mirror of `@arki/db` v0.6.0. Source and issues: arki-labs/arki. Docs: https://arki.dev/packages/db. Published 2026-11-23 with provenance https://www.npmjs.com/package/@arki/db/v/0.6.0#provenance.
+Read-only mirror of `@arki/db` v0.7.0. Source and issues: arki-labs/arki. Docs: https://arki.dev/packages/db. Published 2026-12-01 with provenance https://www.npmjs.com/package/@arki/db/v/0.7.0#provenance.
 
 # @arki/db
 
@@ -348,6 +348,7 @@ export const bookings = pgTable('bookings', {
 
 - The SQL types are exactly Drizzle's own, so switching an existing `timestamp(name)` column to `instant(name, { withTimezone: false })` changes the TypeScript type and nothing in the database. Diff `drizzle-kit export` before and after to confirm.
 - Both columns ask Drizzle for Postgres text on every driver (node-postgres, postgres.js, PGlite, Bun SQL), so one strict parser reads them all. `infinity`, BC values and malformed text never become a wrong date: Drizzle's `fromDriver` cannot return a failure, so the codec throws an `UnexpectedFailure` whose `failure` is `StoredValueUnreadable` (`db.stored_value_unreadable`), never a raw `RangeError`. The SQLite `instant` does the same for `NaN` or out-of-range milliseconds.
+- Every session this package opens runs in UTC (node-postgres pools, Bun SQL, PGlite), so a `now()` default on an `instant(name, { withTimezone: false })` column reads back as the current moment whatever the server's `TimeZone` or the process `TZ`. For a PGlite you open yourself, call `pinSessionToUtc(pglite)` from `@arki/db/runtime-local`.
 - There is no zoned column: Postgres stores no zone. Store the zone in a `text` column and read with `zoned(instant, zone)`.
 - Tables owned by an auth library (Better Auth) keep `Date` columns: the library writes and reads them itself.
 

@@ -1,6 +1,6 @@
 {
   "package": "@arki/db",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "entries": [
     {
       "subpath": ".",
@@ -11110,6 +11110,13 @@
       "kind": "type",
       "signature": "export type PgliteInitOptions = { /** Path to the PGlite data directory. Defaults to `./.local/db`. */ dataDir?: string; /** Use an in-memory database (overrides dataDir). */ memory?: boolean; /** PGlite extensions to load (e.g. `{ vector }` from `@electric-sql/pglite/vector`). */ extensions?: Record<string, Extension>; };",
       "jsdocSummary": ""
+    },
+    {
+      "subpath": "./runtime-local",
+      "name": "pinSessionToUtc",
+      "kind": "function",
+      "signature": "export declare function pinSessionToUtc(pglite: Pick<PGlite, 'exec'>): Promise<void>;",
+      "jsdocSummary": "Set a PGlite instance's one session to UTC. `initDbRuntimeLocal` and the Dot `db({ driver: 'pglite' })` plugin already do this; call it for a PGlite you open yourself."
     },
     {
       "subpath": "./sqlite",
